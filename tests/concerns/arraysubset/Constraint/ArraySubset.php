@@ -12,7 +12,11 @@ declare(strict_types=1);
  *   - toString(bool $exportObjects = false): string  (added $exportObjects param)
  *   - fail(mixed $other, string $description, ?ComparisonFailure ...): never  (typed + never return)
  *   - failureDescription(mixed $other): string    (widened $other -> mixed)
- * Logic is unchanged from the canonical v0.5.0 source. MIT attribution retained.
+ * The matcher core (array_replace_recursive strict/loose compare) is byte-identical
+ * to the canonical v0.5.0 source; the failure-path rendering is re-adapted for the
+ * PHPUnit 11 API removals (exporter() instance method -> static PHPUnit\Util\Exporter,
+ * Phar ComparisonFailure fallback omitted — Composer/non-Phar install only).
+ * MIT attribution retained.
  */
 
 namespace DMS\PHPUnitExtensions\ArraySubset\Constraint;
@@ -21,6 +25,7 @@ use ArrayAccess;
 use ArrayObject;
 use PHPUnit\Framework\Constraint\Constraint;
 use PHPUnit\Framework\ExpectationFailedException;
+use PHPUnit\Util\Exporter;
 use SebastianBergmann\Comparator\ComparisonFailure;
 use SebastianBergmann\RecursionContext\InvalidArgumentException;
 use Traversable;
@@ -119,7 +124,7 @@ final class ArraySubset extends Constraint
      */
     public function toString(bool $exportObjects = false): string
     {
-        return 'has the subset ' . $this->exporter()->export($this->subset);
+        return 'has the subset ' . Exporter::export($this->subset);
     }
 
     /**

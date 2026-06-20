@@ -50,3 +50,4 @@ git rebase --onto upstream/wip/1.3 golem15-base-wip-1.3 laravel12
 If upstream ships `winter/wn-system-module@1.3` to Packagist, the cleanest
 re-converge is to delete the fork's `repositories` line in the superproject —
 `^1.3` then resolves off Packagist with zero plugin churn.
+  - code-review fix (Phase 19): ArraySubset toString() -> static PHPUnit\Util\Exporter::export(); assertArraySubset() guard -> plain \InvalidArgumentException (PHPUnit 11 API removals)

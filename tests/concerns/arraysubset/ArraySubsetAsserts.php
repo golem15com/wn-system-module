@@ -20,9 +20,9 @@ namespace DMS\PHPUnitExtensions\ArraySubset;
 use ArrayAccess;
 use DMS\PHPUnitExtensions\ArraySubset\Constraint\ArraySubset;
 use Exception;
+use InvalidArgumentException;
 use PHPUnit\Framework\Assert as PhpUnitAssert;
 use PHPUnit\Framework\ExpectationFailedException;
-use PHPUnit\Framework\InvalidArgumentException;
 use function is_array;
 
 trait ArraySubsetAsserts
@@ -40,15 +40,13 @@ trait ArraySubsetAsserts
     public static function assertArraySubset($subset, $array, bool $checkForObjectIdentity = false, string $message = ''): void
     {
         if (! (is_array($subset) || $subset instanceof ArrayAccess)) {
-            throw InvalidArgumentException::create(
-                1,
-                'array or ArrayAccess'
+            throw new InvalidArgumentException(
+                'Argument #1 ($subset) of assertArraySubset() must be array or ArrayAccess'
             );
         }
         if (! (is_array($array) || $array instanceof ArrayAccess)) {
-            throw InvalidArgumentException::create(
-                2,
-                'array or ArrayAccess'
+            throw new InvalidArgumentException(
+                'Argument #2 ($array) of assertArraySubset() must be array or ArrayAccess'
             );
         }
         $constraint = new ArraySubset($subset, $checkForObjectIdentity);
