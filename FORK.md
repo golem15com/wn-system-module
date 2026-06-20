@@ -21,11 +21,22 @@ superproject; deleting that entry falls back to upstream Packagist.
   — adds `extra.branch-alias.dev-laravel12 = 1.3.x-dev` and this FORK.md. No
   behavioral source change.
 
-> Planned (Plan 02): vendor the `ArraySubsetAsserts` trait into this fork's
-> test-support tree and drop the `dms/phpunit-arraysubset-asserts` dev dependency
-> + the (now-404) `pieterocp` VCS repo, since `tests/classes/ImageResizerTest.php`
-> is the only consumer of `assertArraySubset`. That will appear here as a second
-> labeled, cherry-pickable delta commit.
+- `test(fork): vendor ArraySubsetAsserts (PHPUnit 11); drop dms dep + dead pieterocp VCS repo`
+  — vendors the `ArraySubsetAsserts` trait + its `ArraySubset` constraint (MIT,
+  Copyright 2019 Rafael Dohms) into `tests/concerns/arraysubset/` under the
+  **original** `DMS\PHPUnitExtensions\ArraySubset\` namespace, mapped via
+  `composer.json` `autoload-dev` PSR-4 (`DMS\PHPUnitExtensions\ArraySubset\` →
+  `tests/concerns/arraysubset/`) — so the sole consumer
+  `tests/classes/ImageResizerTest.php` needs **no edit** (its `use` line is
+  unchanged). The constraint is adapted to PHPUnit 11 `Constraint` signatures
+  (`evaluate(mixed …): ?bool`, `toString(bool $exportObjects = false): string`,
+  `fail(mixed, string, ?ComparisonFailure …): never`,
+  `failureDescription(mixed …): string`); all other logic matches upstream v0.5.0.
+  The `dms/phpunit-arraysubset-asserts` require-dev entry and the (now-404)
+  `pieterocp` `repositories` VCS entry were **already absent** on this fresh fork
+  of `wip/1.3` (grep count 0 for both) — no removal was needed; the build carries
+  no personal/transient VCS branch (D-04 / FORK-05). MIT LICENSE retained at
+  `tests/concerns/arraysubset/LICENSE`.
 
 ## Re-convergence
 
